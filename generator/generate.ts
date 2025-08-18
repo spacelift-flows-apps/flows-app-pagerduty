@@ -22,12 +22,11 @@ interface GeneratorOptions {
 class BlockGenerator {
   private openapi: OpenAPILoader;
   private configParser: ConfigParser;
-  private blockBuilder: BlockBuilder;
+  private blockBuilder!: BlockBuilder;
 
   constructor() {
     this.openapi = new OpenAPILoader();
     this.configParser = new ConfigParser();
-    this.blockBuilder = new BlockBuilder();
   }
 
   async generate(options: GeneratorOptions): Promise<void> {
@@ -42,6 +41,9 @@ class BlockGenerator {
     console.log("⚙️  Loading configuration...");
     const config = await this.configParser.loadConfig(options.configPath);
     console.log(`✅ Found ${Object.keys(config.blocks).length} blocks to generate`);
+
+    // Initialize block builder with reference types
+    this.blockBuilder = new BlockBuilder(config.referenceTypes || []);
 
     // 3. Ensure output directory exists
     console.log(`📁 Creating output directory: ${options.outputDir}`);

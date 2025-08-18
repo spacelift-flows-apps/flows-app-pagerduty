@@ -1,3 +1,12 @@
+# Reference types that should be simplified to just ID strings in input fields
+# These typically have a constant "type" field and extra output-only fields
+referenceTypes:
+  - "#/components/schemas/ServiceReference"
+  - "#/components/schemas/PriorityReference"
+  - "#/components/schemas/UserReference" 
+  - "#/components/schemas/EscalationPolicyReference"
+  - "#/components/schemas/TeamReference"
+
 blocks:
   createIncident:
     operationId: createIncident

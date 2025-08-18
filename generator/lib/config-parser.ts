@@ -22,6 +22,7 @@ export interface BlockConfig {
 }
 
 export interface GeneratorConfig {
+  referenceTypes?: string[];
   blocks: Record<string, BlockConfig>;
 }
 

@@ -24,69 +24,19 @@ export const createIncident: AppBlock = {
     },
     service: {
       "name": "Service",
+      "description": "ID of the service",
       "type": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "summary": {
-            "type": "string",
-            "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to `name`, though it is not intended to be an identifier. (nullable)"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "service_reference"
-            ]
-          },
-          "self": {
-            "type": "string",
-            "description": "the API show URL at which the object is accessible (nullable)"
-          },
-          "html_url": {
-            "type": "string",
-            "description": "a URL at which the entity is uniquely displayed in the Web app (nullable)"
-          }
-        },
-        "required": [
-          "type",
-          "id"
-        ]
+        "type": "string",
+        "description": "ID of the service"
       },
       "required": true
     },
     priority: {
       "name": "Priority",
+      "description": "ID of the priority",
       "type": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "summary": {
-            "type": "string",
-            "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to `name`, though it is not intended to be an identifier. (nullable)"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "priority_reference"
-            ]
-          },
-          "self": {
-            "type": "string",
-            "description": "the API show URL at which the object is accessible (nullable)"
-          },
-          "html_url": {
-            "type": "string",
-            "description": "a URL at which the entity is uniquely displayed in the Web app (nullable)"
-          }
-        },
-        "required": [
-          "type",
-          "id"
-        ]
+        "type": "string",
+        "description": "ID of the priority"
       },
       "required": false
     },
@@ -130,44 +80,13 @@ export const createIncident: AppBlock = {
     },
     assignments: {
       "name": "Assignments",
-      "description": "Assign the incident to these assignees. Cannot be specified if an escalation policy is given.",
+      "description": "Array of user IDs to assign to the incident",
       "type": {
         "type": "array",
-        "description": "Assign the incident to these assignees. Cannot be specified if an escalation policy is given.",
         "items": {
-          "properties": {
-            "assignee": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string"
-                },
-                "summary": {
-                  "type": "string",
-                  "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to `name`, though it is not intended to be an identifier. (nullable)"
-                },
-                "type": {
-                  "type": "string",
-                  "enum": [
-                    "user_reference"
-                  ]
-                },
-                "self": {
-                  "type": "string",
-                  "description": "the API show URL at which the object is accessible (nullable)"
-                },
-                "html_url": {
-                  "type": "string",
-                  "description": "a URL at which the entity is uniquely displayed in the Web app (nullable)"
-                }
-              },
-              "required": [
-                "type",
-                "id"
-              ]
-            }
-          }
-        }
+          "type": "string"
+        },
+        "description": "Array of user IDs to assign to the incident"
       },
       "required": false
     },
@@ -189,35 +108,10 @@ export const createIncident: AppBlock = {
     },
     escalation_policy: {
       "name": "Escalation Policy",
+      "description": "ID of the escalation_policy",
       "type": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "summary": {
-            "type": "string",
-            "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to `name`, though it is not intended to be an identifier. (nullable)"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "escalation_policy_reference"
-            ]
-          },
-          "self": {
-            "type": "string",
-            "description": "the API show URL at which the object is accessible (nullable)"
-          },
-          "html_url": {
-            "type": "string",
-            "description": "a URL at which the entity is uniquely displayed in the Web app (nullable)"
-          }
-        },
-        "required": [
-          "type",
-          "id"
-        ]
+        "type": "string",
+        "description": "ID of the escalation_policy"
       },
       "required": false
     },
@@ -259,14 +153,14 @@ export const createIncident: AppBlock = {
         const body: any = {
           type: "incident",
           title: config.title,
-          service: config.service,
-          priority: config.priority,
+          service: config.service ? { type: "service_reference", id: config.service } : undefined,
+          priority: config.priority ? { type: "priority_reference", id: config.priority } : undefined,
           urgency: config.urgency,
           body: config.body,
           incident_key: config.incident_key,
-          assignments: config.assignments,
+          assignments: config.assignments ? config.assignments.map((id: string) => ({ assignee: { type: "user_reference", id } })) : undefined,
           incident_type: config.incident_type,
-          escalation_policy: config.escalation_policy,
+          escalation_policy: config.escalation_policy ? { type: "escalation_policy_reference", id: config.escalation_policy } : undefined,
           conference_bridge: config.conference_bridge,
         };
 

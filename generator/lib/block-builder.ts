@@ -1,14 +1,18 @@
 import { OpenAPIV3 } from "openapi-types";
-import { BlockConfig } from "./config-parser.js";
+import { BlockConfig, FieldOverride } from "./config-parser.js";
 import { OpenAPIOperation } from "./openapi-loader.js";
 import { TypeConverter, FieldConfig } from "./type-converter.js";
 import { extractPathParams, toCamelCase } from "./utils.js";
 
 export class BlockBuilder {
   private typeConverter: TypeConverter;
+  private referenceTypes: Set<string>;
+  private simplifiedFields: Map<string, string>; // field name -> reference type
 
-  constructor() {
+  constructor(referenceTypes: string[] = []) {
     this.typeConverter = new TypeConverter();
+    this.referenceTypes = new Set(referenceTypes);
+    this.simplifiedFields = new Map();
   }
 
   async generateBlock(
@@ -16,6 +20,7 @@ export class BlockBuilder {
     config: BlockConfig,
     operation: OpenAPIOperation
   ): Promise<string> {
+    this.simplifiedFields.clear(); // Reset for each block
     const fields = this.extractAllFields(operation, config);
     const outputSchema = this.buildOutputSchema(operation, config);
     const blockCode = this.buildBlockCode(
@@ -26,6 +31,145 @@ export class BlockBuilder {
       outputSchema
     );
     return blockCode;
+  }
+
+  private isReferenceType(schema: OpenAPIV3.SchemaObject): string | null {
+    // First check if it's a direct object with a type field
+    if (schema.type === "object" && schema.properties) {
+      const typeField = schema.properties["type"] as OpenAPIV3.SchemaObject;
+      if (
+        typeField && 
+        Array.isArray(typeField.enum) && 
+        typeField.enum.length === 1 &&
+        typeof typeField.enum[0] === "string" &&
+        typeField.enum[0].endsWith("_reference")
+      ) {
+        return typeField.enum[0];
+      }
+    }
+    
+    // Also check allOf patterns (common in OpenAPI for composition)
+    if (schema.allOf && Array.isArray(schema.allOf)) {
+      // Look for a type field in any of the allOf schemas
+      for (const subSchema of schema.allOf) {
+        const sub = subSchema as OpenAPIV3.SchemaObject;
+        if (sub.properties?.type) {
+          const typeField = sub.properties.type as OpenAPIV3.SchemaObject;
+          if (
+            Array.isArray(typeField.enum) && 
+            typeField.enum.length === 1 &&
+            typeof typeField.enum[0] === "string" &&
+            typeField.enum[0].endsWith("_reference")
+          ) {
+            return typeField.enum[0];
+          }
+        }
+      }
+    }
+    
+    return null;
+  }
+
+  private simplifySchemaReferences(schema: OpenAPIV3.SchemaObject, fieldPath: string): any {
+    // Check if this is a reference type that should be simplified
+    const referenceType = this.isReferenceType(schema);
+    if (referenceType) {
+      // Store the mapping for later expansion
+      this.simplifiedFields.set(fieldPath, referenceType);
+      // Return a proper JSON schema object for a string field
+      return {
+        type: "string",
+        description: `ID of the ${referenceType.replace('_reference', '')}`
+      };
+    }
+
+    // Handle arrays
+    if (schema.type === "array" && schema.items) {
+      const itemSchema = schema.items as OpenAPIV3.SchemaObject;
+      
+      // Special case: array of assignment objects with assignee references
+      if (itemSchema.properties?.assignee) {
+        const assigneeSchema = itemSchema.properties.assignee as OpenAPIV3.SchemaObject;
+        const assigneeRefType = this.isReferenceType(assigneeSchema);
+        if (assigneeRefType) {
+          // Simplify to array of user IDs
+          this.simplifiedFields.set(fieldPath, `assignment_${assigneeRefType}`);
+          return {
+            type: "array",
+            items: { type: "string" },
+            description: "Array of user IDs to assign to the incident"
+          };
+        }
+      }
+      
+      // Regular array processing
+      return {
+        type: "array",
+        items: this.simplifySchemaReferences(itemSchema, `${fieldPath}[]`)
+      };
+    }
+
+    // Handle objects - recursively process properties
+    if (schema.type === "object" && schema.properties) {
+      const simplifiedProps: any = {};
+      for (const [key, propSchema] of Object.entries(schema.properties)) {
+        simplifiedProps[key] = this.simplifySchemaReferences(
+          propSchema as OpenAPIV3.SchemaObject,
+          `${fieldPath}.${key}`
+        );
+      }
+      return {
+        type: "object",
+        properties: simplifiedProps,
+        required: schema.required
+      };
+    }
+
+    // For other types, use the type converter
+    return this.typeConverter.openAPIToJSONSchema(schema);
+  }
+
+  private extractFieldsFromSchemaWithReferenceSimplification(
+    schema: OpenAPIV3.SchemaObject,
+    excludeList: string[] = [],
+    fieldOverrides: Record<string, FieldOverride> = {}
+  ): Map<string, FieldConfig> {
+    const fields = new Map<string, FieldConfig>();
+
+    if (schema.type === "object" && schema.properties) {
+      for (const [key, propSchema] of Object.entries(schema.properties)) {
+        const schemaObj = propSchema as OpenAPIV3.SchemaObject;
+
+        // Skip excluded fields
+        if (excludeList.includes(key)) continue;
+
+        // Skip single-value enums (they'll be auto-filled)
+        if (this.typeConverter.shouldExcludeField(schemaObj)) continue;
+
+        const override = fieldOverrides[key] || {};
+
+        // Simplify the schema, handling reference types
+        const simplifiedType = this.simplifySchemaReferences(schemaObj, key);
+        
+        // If it was simplified, use the simplified description
+        const description = typeof simplifiedType === 'object' && simplifiedType.description
+          ? simplifiedType.description
+          : (override.description || schemaObj.description);
+        
+        fields.set(key, {
+          name: override.name || this.typeConverter.convertFieldName(key),
+          description: description,
+          type: simplifiedType,
+          required:
+            override.required !== undefined
+              ? override.required
+              : schema.required?.includes(key) || false,
+          defaultValue: schemaObj.default,
+        });
+      }
+    }
+
+    return fields;
   }
 
   private extractAllFields(
@@ -88,7 +232,7 @@ export class BlockBuilder {
           }
         }
 
-        const bodyFields = this.typeConverter.extractFieldsFromSchema(
+        const bodyFields = this.extractFieldsFromSchemaWithReferenceSimplification(
           schema,
           config.excludeFields || [],
           config.fieldOverrides || {}
@@ -371,7 +515,20 @@ ${configFields}
 
     // Add user-provided fields
     for (const field of bodyFields) {
-      bodyConstruction += `          ${field}: config.${field},\n`;
+      // Check if this field was simplified from a reference type
+      const referenceType = this.simplifiedFields.get(field);
+      if (referenceType) {
+        if (referenceType.startsWith("assignment_")) {
+          // Special case: assignments array
+          const actualRefType = referenceType.replace("assignment_", "");
+          bodyConstruction += `          ${field}: config.${field} ? config.${field}.map((id: string) => ({ assignee: { type: "${actualRefType}", id } })) : undefined,\n`;
+        } else {
+          // Regular reference type expansion
+          bodyConstruction += `          ${field}: config.${field} ? { type: "${referenceType}", id: config.${field} } : undefined,\n`;
+        }
+      } else {
+        bodyConstruction += `          ${field}: config.${field},\n`;
+      }
     }
 
     bodyConstruction += "        };\n";

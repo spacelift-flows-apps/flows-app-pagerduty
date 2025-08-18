@@ -18,10 +18,10 @@ export const app = defineApp({
     },
     baseUrl: {
       name: "Base URL",
-      description: "API base URL",
+      description: "PagerDuty API base URL",
       type: "string",
       required: false,
-      default: "https://api.example.com",
+      default: "https://api.pagerduty.com",
     },
   },
 });

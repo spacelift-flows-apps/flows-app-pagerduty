@@ -5,15 +5,22 @@
     "typescript": "^5.8.3"
   },
   "devDependencies": {
+    "@apidevtools/swagger-parser": "^10.1.0",
     "@types/node": "^24.0.7",
     "@useflows/flowctl": "^0.1.1",
+    "openapi-types": "^12.1.3",
     "prettier": "^3.6.2",
-    "ts-node": "^10.9.2"
+    "ts-node": "^10.9.2",
+    "tsx": "^4.7.0",
+    "yaml": "^2.3.4"
   },
   "scripts": {
     "setup": "./setup.sh",
+    "generate-blocks": "tsx generator/generate.ts",
+    "prebundle": "npm run generate-blocks",
     "bundle": "npx flowctl version bundle -e main.ts",
     "format": "npx prettier --write .",
-    "typecheck": "npx tsc --noEmit"
+    "typecheck": "npx tsc --noEmit",
+    "clean-generated": "rm -rf blocks/generated"
   }
 }

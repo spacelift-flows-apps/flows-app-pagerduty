@@ -17,6 +17,10 @@
 
 import { exampleBlock } from "./exampleBlock";
 
+// START GENERATED IMPORTS - DO NOT EDIT
+import { createIncident } from "./generated/createIncident.gen.js";
+import { getIncident } from "./generated/getIncident.gen.js";
+// END GENERATED IMPORTS
 /**
  * Dictionary of all available blocks
  * Key: block identifier (for programmatic access)
@@ -26,6 +30,10 @@ export const blocks = {
   example: exampleBlock,
   // Add more blocks here:
   // myNewBlock: myNewBlock,
+  // START GENERATED EXPORTS - DO NOT EDIT
+  createIncident,
+  getIncident,
+  // END GENERATED EXPORTS
 } as const;
 
 // Named exports for individual blocks (optional, for external imports)

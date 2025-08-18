@@ -1,0 +1,16 @@
+blocks:
+  createIncident:
+    operationId: createIncident
+    description: Create a new incident in PagerDuty.
+    # The body for this endpoint is basically `{ "incident": { ... } }`.
+    # We want the sub-fields of `incident` to become top-level config fields of the block.
+    requestBodySubpath: incident
+    # Some fields in the API are required enums with one allowed value.
+    # In this case there is a "type" field which has to be "incident".
+    # The generator should not expose this as a block config field, and instead always fill it out with the correct value.
+
+    # Also, the names of fields in the openapi schema are snake case - we should turn them to Title Case.
+  getIncident:
+    operationId: getIncident
+    description: Get an incident by its ID.
+    # Worth noting that here one of the parameters is a path parameter. This should be handled transparently by the generator.

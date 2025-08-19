@@ -226,8 +226,6 @@ export const incidentSubscription: AppBlock = {
           return;
         }
 
-        console.log("Received webhook request:", JSON.stringify(request.body));
-
         // Parse webhook payload from PagerDuty
         const webhookPayload = request.body;
 

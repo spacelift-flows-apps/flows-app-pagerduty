@@ -1,5 +1,5 @@
 /**
- * Block Registry for {{APP_NAME}}
+ * Block Registry for PagerDuty App
  *
  * This file exports all blocks as a dictionary for easy registration.
  *
@@ -8,14 +8,15 @@
  *   export const app: App = {
  *     blocks: Object.values(blocks)
  *   };
- *
- * Adding new blocks:
- * 1. Create your block file (e.g., myBlock.ts)
- * 2. Import and add it to the blocks dictionary below
- * 3. Export it for type safety and external use
  */
 
-import { exampleBlock } from "./exampleBlock";
+import { incidentSubscription } from "./incidentSubscription";
+import { createIncident } from "./createIncident";
+import { getIncident } from "./getIncident";
+import { updateIncidentStatus } from "./updateIncidentStatus";
+import { addIncidentNote } from "./addIncidentNote";
+import { listIncidents } from "./listIncidents";
+import { getOnCall } from "./getOnCall";
 
 /**
  * Dictionary of all available blocks
@@ -23,10 +24,27 @@ import { exampleBlock } from "./exampleBlock";
  * Value: block definition
  */
 export const blocks = {
-  example: exampleBlock,
-  // Add more blocks here:
-  // myNewBlock: myNewBlock,
+  // Subscription blocks
+  incidentSubscription: incidentSubscription,
+
+  // Incident management blocks
+  createIncident: createIncident,
+  getIncident: getIncident,
+  updateIncidentStatus: updateIncidentStatus,
+  addIncidentNote: addIncidentNote,
+  listIncidents: listIncidents,
+
+  // Query blocks
+  getOnCall: getOnCall,
 } as const;
 
 // Named exports for individual blocks (optional, for external imports)
-export { exampleBlock };
+export {
+  incidentSubscription,
+  createIncident,
+  getIncident,
+  updateIncidentStatus,
+  addIncidentNote,
+  listIncidents,
+  getOnCall,
+};

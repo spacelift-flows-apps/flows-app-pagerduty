@@ -112,10 +112,7 @@
                   "name": "Urgency",
                   "description": "Incident urgency level",
                   "type": {
-                    "enum": [
-                      "high",
-                      "low"
-                    ],
+                    "enum": ["high", "low"],
                     "type": "string"
                   },
                   "fixed": false,
@@ -134,9 +131,7 @@
               "name": "Incident Created",
               "description": "Emitted when the incident has been successfully created",
               "default": true,
-              "possiblePrimaryParents": [
-                "default"
-              ],
+              "possiblePrimaryParents": ["default"],
               "type": {
                 "description": "Raw PagerDuty incident object from API response",
                 "properties": {
@@ -478,11 +473,7 @@
                   "name": "Status Action",
                   "description": "Action to perform on the incident",
                   "type": {
-                    "enum": [
-                      "acknowledged",
-                      "resolved",
-                      "reassigned"
-                    ],
+                    "enum": ["acknowledged", "resolved", "reassigned"],
                     "type": "string"
                   },
                   "fixed": false,
@@ -501,9 +492,7 @@
               "name": "Incident Status Updated",
               "description": "Emitted when the incident status has been successfully updated",
               "default": true,
-              "possiblePrimaryParents": [
-                "default"
-              ],
+              "possiblePrimaryParents": ["default"],
               "type": {
                 "description": "Raw PagerDuty incident object from API response",
                 "properties": {
@@ -802,11 +791,7 @@
               "description": "Filter by incident statuses (if empty, all statuses are included)",
               "type": {
                 "items": {
-                  "enum": [
-                    "triggered",
-                    "acknowledged",
-                    "resolved"
-                  ],
+                  "enum": ["triggered", "acknowledged", "resolved"],
                   "type": "string"
                 },
                 "type": "array"
@@ -823,10 +808,7 @@
               "description": "Filter by incident urgency levels (if empty, all urgencies are included)",
               "type": {
                 "items": {
-                  "enum": [
-                    "high",
-                    "low"
-                  ],
+                  "enum": ["high", "low"],
                   "type": "string"
                 },
                 "type": "array"
@@ -1140,9 +1122,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "value"
-                ],
+                "required": ["value"],
                 "type": "object"
               }
             }
@@ -1230,9 +1210,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "value"
-                ],
+                "required": ["value"],
                 "type": "object"
               }
             }
@@ -1343,9 +1321,7 @@
               "name": "Note Added",
               "description": "Emitted when the note has been successfully added to the incident",
               "default": true,
-              "possiblePrimaryParents": [
-                "default"
-              ],
+              "possiblePrimaryParents": ["default"],
               "type": {
                 "description": "Raw PagerDuty note object from API response",
                 "properties": {
@@ -1494,9 +1470,7 @@
               "name": "Incident Details",
               "description": "Complete incident information from PagerDuty API",
               "default": true,
-              "possiblePrimaryParents": [
-                "default"
-              ],
+              "possiblePrimaryParents": ["default"],
               "type": {
                 "description": "Raw PagerDuty incident object from API response",
                 "properties": {
@@ -1824,11 +1798,7 @@
                   "description": "Filter by incident statuses",
                   "type": {
                     "items": {
-                      "enum": [
-                        "triggered",
-                        "acknowledged",
-                        "resolved"
-                      ],
+                      "enum": ["triggered", "acknowledged", "resolved"],
                       "type": "string"
                     },
                     "type": "array"
@@ -1858,10 +1828,7 @@
                   "description": "Filter by urgency levels",
                   "type": {
                     "items": {
-                      "enum": [
-                        "high",
-                        "low"
-                      ],
+                      "enum": ["high", "low"],
                       "type": "string"
                     },
                     "type": "array"
@@ -1882,9 +1849,7 @@
               "name": "Incidents List",
               "description": "List of incidents matching the specified filters",
               "default": true,
-              "possiblePrimaryParents": [
-                "default"
-              ],
+              "possiblePrimaryParents": ["default"],
               "type": {
                 "description": "Array of PagerDuty incident objects",
                 "items": {
@@ -2209,9 +2174,7 @@
               "name": "On-Call Users",
               "description": "Current on-call users with their contact information and schedules",
               "default": true,
-              "possiblePrimaryParents": [
-                "default"
-              ],
+              "possiblePrimaryParents": ["default"],
               "type": {
                 "description": "Raw PagerDuty oncall data from API response",
                 "items": {
@@ -2292,10 +2255,7 @@
                       "type": "object"
                     }
                   },
-                  "required": [
-                    "user",
-                    "escalation_level"
-                  ],
+                  "required": ["user", "escalation_level"],
                   "type": "object"
                 },
                 "type": "array"
@@ -2382,9 +2342,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "value"
-                ],
+                "required": ["value"],
                 "type": "object"
               }
             }

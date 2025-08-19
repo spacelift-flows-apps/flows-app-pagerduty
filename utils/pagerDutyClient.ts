@@ -51,12 +51,12 @@ export async function getIncident(
     { method: "GET" },
     apiKey,
   );
-  
+
   if (!response.ok) {
     const errorData = await response.json();
     throw new Error(`Failed to get incident: ${JSON.stringify(errorData)}`);
   }
-  
+
   const data = await response.json();
   return data.incident;
 }
@@ -100,12 +100,12 @@ export async function listIncidents(
 
   const endpoint = `/incidents${params.toString() ? `?${params.toString()}` : ""}`;
   const response = await callPagerDutyApi(endpoint, { method: "GET" }, apiKey);
-  
+
   if (!response.ok) {
     const errorData = await response.json();
     throw new Error(`Failed to list incidents: ${JSON.stringify(errorData)}`);
   }
-  
+
   const data = await response.json();
   return data.incidents || [];
 }
@@ -219,7 +219,9 @@ export async function updateIncidentStatus(
 
   if (!response.ok) {
     const errorData = await response.json();
-    throw new Error(`Failed to update incident status: ${JSON.stringify(errorData)}`);
+    throw new Error(
+      `Failed to update incident status: ${JSON.stringify(errorData)}`,
+    );
   }
 
   const data = await response.json();
@@ -263,7 +265,9 @@ export async function reassignIncident(
 
   if (!response.ok) {
     const errorData = await response.json();
-    throw new Error(`Failed to reassign incident: ${JSON.stringify(errorData)}`);
+    throw new Error(
+      `Failed to reassign incident: ${JSON.stringify(errorData)}`,
+    );
   }
 
   const data = await response.json();
@@ -299,7 +303,9 @@ export async function addIncidentNote(
 
   if (!response.ok) {
     const errorData = await response.json();
-    throw new Error(`Failed to add incident note: ${JSON.stringify(errorData)}`);
+    throw new Error(
+      `Failed to add incident note: ${JSON.stringify(errorData)}`,
+    );
   }
 
   const data = await response.json();
@@ -318,12 +324,12 @@ export async function getService(
     { method: "GET" },
     apiKey,
   );
-  
+
   if (!response.ok) {
     const errorData = await response.json();
     throw new Error(`Failed to get service: ${JSON.stringify(errorData)}`);
   }
-  
+
   const data = await response.json();
   return data.service;
 }
@@ -347,12 +353,14 @@ export async function getOnCallUsers(
 
   const endpoint = `/oncalls${params.toString() ? `?${params.toString()}` : ""}`;
   const response = await callPagerDutyApi(endpoint, { method: "GET" }, apiKey);
-  
+
   if (!response.ok) {
     const errorData = await response.json();
-    throw new Error(`Failed to get on-call users: ${JSON.stringify(errorData)}`);
+    throw new Error(
+      `Failed to get on-call users: ${JSON.stringify(errorData)}`,
+    );
   }
-  
+
   const data = await response.json();
   return data.oncalls || [];
 }
@@ -407,7 +415,9 @@ export async function createWebhookSubscription(
 
   if (!response.ok) {
     const errorData = await response.json();
-    throw new Error(`Failed to create webhook subscription: ${JSON.stringify(errorData)}`);
+    throw new Error(
+      `Failed to create webhook subscription: ${JSON.stringify(errorData)}`,
+    );
   }
 
   const data = await response.json();
@@ -426,14 +436,16 @@ export async function deleteWebhookSubscription(
     { method: "DELETE" },
     apiKey,
   );
-  
+
   // 404 means the webhook is already gone, which is fine
   if (response.ok || response.status === 404) {
     return;
   }
-  
+
   const errorData = await response.json();
-  throw new Error(`Failed to delete webhook subscription: ${JSON.stringify(errorData)}`);
+  throw new Error(
+    `Failed to delete webhook subscription: ${JSON.stringify(errorData)}`,
+  );
 }
 
 /**
@@ -448,12 +460,14 @@ export async function getWebhookSubscription(
     { method: "GET" },
     apiKey,
   );
-  
+
   if (!response.ok) {
     const errorData = await response.json();
-    throw new Error(`Failed to get webhook subscription: ${JSON.stringify(errorData)}`);
+    throw new Error(
+      `Failed to get webhook subscription: ${JSON.stringify(errorData)}`,
+    );
   }
-  
+
   const data = await response.json();
   return data.webhook_subscription;
 }

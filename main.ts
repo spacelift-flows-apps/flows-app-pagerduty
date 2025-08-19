@@ -15,8 +15,7 @@ To install:
   config: {
     apiKey: {
       name: "API Key",
-      description:
-        "Your PagerDuty API key",
+      description: "Your PagerDuty API key",
       type: "string",
       required: true,
       sensitive: true,

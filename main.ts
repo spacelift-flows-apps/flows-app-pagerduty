@@ -3,8 +3,12 @@ import { blocks } from "./blocks/index";
 
 export const app = defineApp({
   name: "PagerDuty",
-  installationInstructions:
-    "Subscribe to and manage PagerDuty incidents.\n\nTo install:\n1. Add your PagerDuty API key (with full access permissions)\n2. Start using the blocks in your flows for incident management\n3. Each incident subscription block will create its own webhook integration automatically",
+  installationInstructions: `Subscribe to and manage PagerDuty incidents.
+
+To install:
+1. Add your PagerDuty API key (with full access permissions)
+2. Start using the blocks in your flows for incident management
+3. Each incident subscription block will create its own webhook integration on the specified Service automatically`,
 
   blocks,
 

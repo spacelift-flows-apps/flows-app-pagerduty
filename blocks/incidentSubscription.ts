@@ -18,6 +18,7 @@ export const incidentSubscription: AppBlock = {
       description: "The PagerDuty service ID to monitor for incidents",
       type: "string",
       required: true,
+      fixed: true,
     },
     urgencies: {
       name: "Urgencies Filter",

@@ -2,9 +2,10 @@
  * Common JSON schemas for PagerDuty data structures
  * Shared across multiple blocks to avoid duplication
  */
+import type { JsonSchema } from "@slflows/sdk/v1";
 
 // PagerDuty incident object schema (used by createIncident, getIncident, updateIncidentStatus)
-export const pagerDutyIncidentSchema = {
+export const pagerDutyIncidentSchema: JsonSchema = {
   type: "object",
   description: "Raw PagerDuty incident object from API response",
   properties: {
@@ -178,7 +179,7 @@ export const pagerDutyIncidentSchema = {
 };
 
 // PagerDuty webhook event schema (used by incidentSubscription)
-export const pagerDutyWebhookEventSchema = {
+export const pagerDutyWebhookEventSchema: JsonSchema = {
   type: "object",
   description: "Raw PagerDuty webhook event data",
   properties: {
@@ -329,7 +330,7 @@ export const pagerDutyWebhookEventSchema = {
 };
 
 // PagerDuty oncall schema
-export const pagerDutyOnCallSchema = {
+export const pagerDutyOnCallSchema: JsonSchema = {
   type: "array",
   description: "Raw PagerDuty oncall data from API response",
   items: {
@@ -386,7 +387,7 @@ export const pagerDutyOnCallSchema = {
 };
 
 // PagerDuty note schema
-export const pagerDutyNoteSchema = {
+export const pagerDutyNoteSchema: JsonSchema = {
   type: "object",
   description: "Raw PagerDuty note object from API response",
   properties: {
@@ -413,7 +414,7 @@ export const pagerDutyNoteSchema = {
 };
 
 // PagerDuty incidents list schema
-export const pagerDutyIncidentsListSchema = {
+export const pagerDutyIncidentsListSchema: JsonSchema = {
   type: "array",
   description: "Array of PagerDuty incident objects",
   items: pagerDutyIncidentSchema,

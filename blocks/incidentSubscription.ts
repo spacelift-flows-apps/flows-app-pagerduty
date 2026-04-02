@@ -11,6 +11,7 @@ export const incidentSubscription: AppBlock = {
   description:
     "Creates a webhook subscription for a PagerDuty service to receive incident notifications",
   category: "Subscriptions",
+  entrypoint: true,
 
   config: {
     serviceId: {

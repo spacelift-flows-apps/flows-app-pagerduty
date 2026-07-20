@@ -350,6 +350,8 @@ export async function getOnCallUsers(
   if (scheduleId) {
     params.append("schedule_ids[]", scheduleId);
   }
+  // Return full user objects (including email) instead of bare references.
+  params.append("include[]", "users");
 
   const endpoint = `/oncalls${params.toString() ? `?${params.toString()}` : ""}`;
   const response = await callPagerDutyApi(endpoint, { method: "GET" }, apiKey);

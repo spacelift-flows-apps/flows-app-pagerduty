@@ -345,6 +345,8 @@ export const pagerDutyOnCallSchema: JsonSchema = {
           summary: { type: "string" },
           self: { type: "string" },
           html_url: { type: "string" },
+          name: { type: "string" },
+          email: { type: "string" },
         },
       },
       schedule: {
